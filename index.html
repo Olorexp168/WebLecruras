@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LectorAndaluz v1.4 - Evaluación de Velocidad Lectora</title>
+    <title>LectorAndaluz v1.7 - Evaluación de Velocidad Lectora</title>
     
     <!-- Scripts necesarios para ejecutar React en el navegador sin compilación -->
     <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -27,6 +27,9 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        /* Ocultar scrollbar pero permitir scroll */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900">
@@ -35,12 +38,11 @@
     <script type="text/babel">
         const { useState, useEffect, useRef } = React;
 
-        // Componente de Iconos para compatibilidad con CDN
+        // Componente de Icono compatible con Lucide CDN
         const Icon = ({ name, className = "w-6 h-6" }) => {
-            const [svg, setSvg] = useState('');
             useEffect(() => {
                 if (window.lucide) {
-                    const iconSvg = window.lucide.createIcons();
+                    window.lucide.createIcons();
                 }
             }, [name]);
             return <i data-lucide={name} className={className}></i>;
@@ -50,12 +52,26 @@
             "1º Primaria": [
                 { id: "1a", titulo: "La gata Lola", contenido: "La gata Lola vive en una casa muy bonita. Le gusta saltar por el jardín y jugar con su pelota de lana roja. Cada mañana bebe leche tibia en su plato azul. Cuando sale el sol, Lola duerme una siesta bajo el árbol grande.", totalPalabras: 48 },
                 { id: "1b", titulo: "El oso Pepe", contenido: "El oso Pepe come miel de un panal. Es un oso muy peludo y marrón. Vive en una cueva cerca del río frío. Pepe es amigo de los pájaros y le gusta caminar por el monte cuando no tiene sueño.", totalPalabras: 46 },
-                { id: "1c", titulo: "Mi pato amarillo", contenido: "Tengo un pato pequeño que nada en el lago. Es de color amarillo y tiene el pico naranja. Siempre dice cua cua cuando tiene hambre. Mi pato es muy divertido y corre rápido por la hierba verde del parque.", totalPalabras: 44 }
+                { id: "1c", titulo: "Mi pato amarillo", contenido: "Tengo un pato pequeño que nada en el lago. Es de color amarillo y tiene el pico naranja. Siempre dice cua cua cuando tiene hambre. Mi pato es muy divertido y corre rápido por la hierba verde del parque.", totalPalabras: 44 },
+                { id: "1d", titulo: "El sapo verde", contenido: "El sapo verde da saltos altos en el charco. Busca mosquitos para cenar bajo la luz de la luna blanca. Su piel es suave y le gusta mucho cuando llueve porque el agua limpia su casita de barro negro.", totalPalabras: 41 },
+                { id: "1e", titulo: "La ardilla Colita", contenido: "Colita es una ardilla que vive en el pino más alto del bosque. Guarda muchas nueces para pasar el invierno frío sin hambre. Tiene una cola larga y suave que se mueve cuando salta feliz de rama en rama.", totalPalabras: 40 },
+                { id: "1f", titulo: "El coche rojo", contenido: "El coche rojo de mi tío corre mucho por la carretera. Fuimos a ver a los abuelos que viven en un pueblo pequeño de la montaña. En el camino vimos vacas grandes comiendo hierba y un río con un puente de piedra.", totalPalabras: 43 },
+                { id: "1g", titulo: "El perro Choco", contenido: "Mi perro Choco es de color marrón como el chocolate dulce. Mueve la cola contento cuando llego del colegio por la tarde. Le gusta morder su hueso de goma y correr detrás de las mariposas blancas en el parque.", totalPalabras: 40 },
+                { id: "1h", titulo: "La estrella fugaz", contenido: "Anoche miré por la ventana antes de dormir y vi una hermosa estrella fugaz en el cielo oscuro. Cerré los ojos fuerte y pedí un deseo secreto. La luna brillaba mucho y las nubes parecían algodón de azúcar blanco.", totalPalabras: 39 },
+                { id: "1i", titulo: "El ratón Pérez", contenido: "El ratón Pérez es muy pequeño y vive en una caja de zapatos viejos. Por la noche busca los dientes que dejan los niños bajo la almohada. A cambio, deja monedas brillantes o cuentos cortos llenos de dibujos bonitos.", totalPalabras: 40 },
+                { id: "1j", titulo: "La cometa azul", contenido: "Hoy hace mucho viento en la playa y juego con mi cometa azul. Vuela muy alto, casi toca las nubes del cielo. Mi papá me ayuda a sujetar la cuerda fuerte para que el viento no se la lleve lejos.", totalPalabras: 40 }
             ],
             "2º Primaria": [
                 { id: "2a", titulo: "Un viaje a la playa", contenido: "El verano pasado, mi familia y yo fuimos a una playa preciosa en la costa de Andalucía. El agua estaba cristalina y la arena era muy fina. Construimos castillos gigantes y buscamos caracolas mágicas cerca de las rocas. Fue el mejor viaje de nuestras vacaciones.", totalPalabras: 53 },
                 { id: "2b", titulo: "El secreto del bosque", contenido: "En el centro del bosque vive un duende que guarda un tesoro brillante. Nadie sabe dónde está escondido, pero dicen que solo los niños que saben leer muy bien pueden encontrar el camino. Hay árboles altos con hojas de colores y flores que huelen a caramelo dulce.", totalPalabras: 54 },
-                { id: "2c", titulo: "La nave espacial", contenido: "Un astronauta viajó hasta la luna en una nave espacial muy veloz. Desde arriba veía la Tierra como una bola azul muy pequeña. Llevaba un traje blanco y comía comida especial en bolsitas. Fue una aventura increíble cruzar todas las estrellas brillantes durante la noche oscura.", totalPalabras: 52 }
+                { id: "2c", titulo: "La nave espacial", contenido: "Un astronauta viajó hasta la luna en una nave espacial muy veloz. Desde arriba veía la Tierra como una bola azul muy pequeña. Llevaba un traje blanco y comía comida especial en bolsitas. Fue una aventura increíble cruzar todas las estrellas brillantes durante la noche oscura.", totalPalabras: 52 },
+                { id: "2d", titulo: "El delfín saltarín", contenido: "En el mar azul vive un delfín muy simpático que se llama saltarín. Le encanta dar piruetas en el aire cuando pasan los barcos llenos de turistas. Sus amigos los peces de colores le siguen a todas partes y juntos juegan a las carreras entre las olas de agua salada.", totalPalabras: 52 },
+                { id: "2e", titulo: "El castillo viejo", contenido: "Ayer visitamos un castillo muy antiguo que estaba en lo alto de una colina empinada. Tenía torres altas de piedra gris y un puente levadizo sobre un foso sin agua. El guía nos contó historias de caballeros con armaduras brillantes y dragones amables que escupían fuego de colores.", totalPalabras: 51 },
+                { id: "2f", titulo: "Un pastel de fresa", contenido: "Mi abuela y yo hemos preparado un pastel delicioso para el cumpleaños de mi madre. Utilizamos harina, huevos, azúcar y un bote grande de nata dulce. Lo mejor de todo fue decorar la parte de arriba con fresas rojas recién cortadas del huerto de mi abuelo.", totalPalabras: 49 },
+                { id: "2g", titulo: "El libro mágico", contenido: "En la biblioteca del colegio encontré un libro viejo con tapas de cuero marrón. Cuando lo abres, los dibujos parecen moverse de verdad. Hoy he leído la historia de un pirata que buscaba una isla desierta usando un mapa que le regaló un loro que hablaba tres idiomas.", totalPalabras: 52 },
+                { id: "2h", titulo: "La excursión en bici", contenido: "El sábado por la mañana nos pusimos el casco y fuimos de excursión en bicicleta por el camino del río. El aire estaba fresco y los pájaros cantaban alegres en las ramas de los árboles. Paramos a comer un bocadillo de queso debajo de una sombra estupenda.", totalPalabras: 50 },
+                { id: "2i", titulo: "El invierno llegó", contenido: "Ha comenzado a hacer mucho frío y las montañas se han llenado de nieve blanca. Me encanta ponerme el abrigo largo, los guantes de lana y la bufanda de rayas para salir a jugar. Con mis amigos hacemos muñecos gigantes y nos tiramos bolas redondas muy divertidas.", totalPalabras: 50 },
+                { id: "2j", titulo: "El jardín de las mariposas", contenido: "En el patio del colegio hemos plantado un jardín lleno de flores rojas y amarillas para atraer a los insectos. Esta mañana hemos visto tres mariposas preciosas con alas de colores que volaban de flor en flor comiendo el dulce néctar. Es nuestro rincón favorito de la escuela.", totalPalabras: 51 }
             ]
         };
 
@@ -69,18 +85,18 @@
             const [errors, setErrors] = useState(new Set());
             const [results, setResults] = useState(null);
             const [allResults, setAllResults] = useState([]);
-            const [sharing, setSharing] = useState(false);
+            const [copied, setCopied] = useState(false);
             const timerRef = useRef(null);
 
             useEffect(() => {
-                const savedResults = localStorage.getItem('lectura_db_v14');
+                const savedResults = localStorage.getItem('lectura_db_v17');
                 if (savedResults) setAllResults(JSON.parse(savedResults));
                 if (window.lucide) window.lucide.createIcons();
             }, []);
 
             useEffect(() => {
                 if (window.lucide) window.lucide.createIcons();
-            }, [view, isActive]);
+            }, [view, isActive, copied]);
 
             const handleLogin = (e) => {
                 e.preventDefault();
@@ -98,6 +114,7 @@
                 setTimer(0);
                 setErrors(new Set());
                 setView('assessment');
+                setCopied(false);
             };
 
             const toggleTimer = () => {
@@ -138,16 +155,26 @@
                 setResults(res);
                 const updated = [res, ...allResults];
                 setAllResults(updated);
-                localStorage.setItem('lectura_db_v14', JSON.stringify(updated));
+                localStorage.setItem('lectura_db_v17', JSON.stringify(updated));
                 setView('results');
             };
 
-            const shareToClassroom = () => {
-                setSharing(true);
-                setTimeout(() => {
-                    setSharing(false);
-                    alert(`Simulación de envío:\nTarea: Lectura - ${selectedText.titulo}\nAlumno: ${results.alumno}\nPPM: ${results.ppmNetas}`);
-                }, 1500);
+            const copyToClipboard = () => {
+                const textToCopy = `Evaluación Lectora: ${results.texto}\nAlumno: ${results.alumno}\nPPM: ${results.ppmNetas}\nPrecisión: ${results.precision}%\nTiempo: ${results.tiempo}s\nFecha: ${results.fecha}`;
+                
+                // Fallback de copiado manual para entornos restrictivos
+                const textArea = document.createElement("textarea");
+                textArea.value = textToCopy;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 3000);
+                } catch (err) {
+                    console.error('Error al copiar', err);
+                }
+                document.body.removeChild(textArea);
             };
 
             return (
@@ -155,122 +182,192 @@
                     <header className="max-w-4xl mx-auto mb-6 flex justify-between items-center">
                         <div onClick={() => { setView('login'); setIsAdmin(false); }} className="cursor-pointer">
                             <h1 className="text-xl font-black text-indigo-700 flex items-center gap-2">
-                                <Icon name="book-open" /> LectorAndaluz <span className="text-[10px] bg-indigo-600 px-1.5 py-0.5 rounded text-white font-bold">v1.4</span>
+                                <Icon name="book-open" /> LectorAndaluz <span className="text-[10px] bg-indigo-600 px-1.5 py-0.5 rounded text-white font-bold uppercase tracking-wider">v1.7</span>
                             </h1>
                         </div>
-                        {studentName && !isAdmin && <span className="text-xs font-black bg-white border px-3 py-1 rounded-full">{studentName}</span>}
+                        {studentName && !isAdmin && (
+                            <div className="flex items-center gap-2 bg-white border px-4 py-1.5 rounded-full shadow-sm">
+                                <Icon name="user" className="w-3 h-3 text-indigo-400" />
+                                <span className="text-xs font-black text-slate-600 uppercase tracking-tight">{studentName}</span>
+                            </div>
+                        )}
                     </header>
 
                     <main className="max-w-4xl mx-auto">
+                        {/* VISTA LOGIN */}
                         {view === 'login' && (
-                            <div className="max-w-sm mx-auto bg-white rounded-3xl shadow-xl p-8 text-center animate-in">
-                                <div className="bg-indigo-600 w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4 text-white">
-                                    <Icon name="graduation-cap" />
+                            <div className="max-w-sm mx-auto bg-white rounded-[2.5rem] shadow-xl p-10 text-center animate-in border border-slate-100">
+                                <div className="bg-indigo-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white shadow-lg shadow-indigo-100">
+                                    <Icon name="graduation-cap" className="w-8 h-8" />
                                 </div>
-                                <h2 className="text-xl font-black mb-6">LECTURA DIGITAL</h2>
+                                <h2 className="text-xl font-black mb-2 uppercase tracking-tight">LECTURA DIGITAL</h2>
+                                <p className="text-xs text-slate-400 mb-8 font-bold">ACCESO ALUMNADO</p>
                                 <form onSubmit={handleLogin} className="space-y-4">
-                                    <input type="text" placeholder="Nombre del alumno" value={studentName} onChange={e => setStudentName(e.target.value)} className="w-full p-4 bg-slate-50 border-2 rounded-2xl text-center font-bold" required />
-                                    <button className="w-full bg-indigo-600 text-white font-black py-4 rounded-2xl shadow-lg active:scale-95 transition-transform">ACCEDER</button>
+                                    <input 
+                                        type="text" 
+                                        placeholder="Tu nombre completo" 
+                                        value={studentName} 
+                                        onChange={e => setStudentName(e.target.value)} 
+                                        className="w-full p-5 bg-slate-50 border-2 border-slate-100 focus:border-indigo-500 rounded-3xl text-center font-black transition-all outline-none" 
+                                        required 
+                                    />
+                                    <button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-5 rounded-3xl shadow-xl shadow-indigo-100 active:scale-95 transition-all">ACCEDER AL PANEL</button>
                                 </form>
                             </div>
                         )}
 
+                        {/* VISTA DASHBOARD MAESTRO */}
                         {view === 'dashboard' && (
                             <div className="animate-in">
-                                <div className="flex justify-between items-center mb-4">
-                                    <h2 className="font-black flex items-center gap-2"><Icon name="layout-dashboard" /> Registros de Clase</h2>
-                                    <button onClick={() => setView('login')} className="text-xs font-bold text-slate-400">SALIR</button>
+                                <div className="flex justify-between items-center mb-6">
+                                    <h2 className="font-black flex items-center gap-2 text-indigo-900"><Icon name="layout-dashboard" /> HISTORIAL DE CLASE</h2>
+                                    <button onClick={() => setView('login')} className="text-xs font-black bg-slate-200 text-slate-500 px-4 py-2 rounded-xl hover:bg-slate-300">SALIR</button>
                                 </div>
-                                <div className="bg-white rounded-2xl shadow-sm border overflow-hidden">
-                                    <table className="w-full text-xs text-left">
-                                        <thead className="bg-slate-50 font-black text-slate-400 uppercase">
-                                            <tr><th className="p-4">Alumno</th><th className="p-4 text-center">PPM</th><th className="p-4 text-right">Acción</th></tr>
-                                        </thead>
-                                        <tbody className="divide-y">
-                                            {allResults.length === 0 ? <tr><td colSpan="3" className="p-10 text-center text-slate-400">No hay registros aún</td></tr> : 
-                                            allResults.map(r => (
-                                                <tr key={r.id}>
-                                                    <td className="p-4 font-bold">{r.alumno} <span className="block text-[10px] font-normal text-slate-400">{r.fecha}</span></td>
-                                                    <td className="p-4 text-center font-black text-indigo-600 text-lg">{r.ppmNetas}</td>
-                                                    <td className="p-4 text-right">
-                                                        <button onClick={() => {
-                                                            const filtered = allResults.filter(x => x.id !== r.id);
-                                                            setAllResults(filtered);
-                                                            localStorage.setItem('lectura_db_v14', JSON.stringify(filtered));
-                                                        }} className="text-slate-200 hover:text-red-500"><Icon name="trash-2" className="w-4 h-4" /></button>
-                                                    </td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
+                                <div className="bg-white rounded-[2rem] shadow-sm border border-slate-100 overflow-hidden">
+                                    <div className="overflow-x-auto no-scrollbar">
+                                        <table className="w-full text-xs text-left">
+                                            <thead className="bg-slate-50 font-black text-slate-400 uppercase tracking-widest border-b">
+                                                <tr><th className="p-5">Alumno / Fecha</th><th className="p-5 text-center">PPM</th><th className="p-5 text-right">Control</th></tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-slate-50">
+                                                {allResults.length === 0 ? (
+                                                    <tr><td colSpan="3" className="p-16 text-center text-slate-300 font-bold">Todavía no hay lecturas registradas en este equipo</td></tr>
+                                                ) : (
+                                                    allResults.map(r => (
+                                                        <tr key={r.id} className="hover:bg-slate-50/50 transition-colors">
+                                                            <td className="p-5 font-black text-slate-700">
+                                                                {r.alumno} 
+                                                                <span className="block text-[10px] font-bold text-slate-300 uppercase mt-1">{r.fecha}</span>
+                                                            </td>
+                                                            <td className="p-5 text-center">
+                                                                <div className="inline-flex flex-col items-center">
+                                                                    <span className="font-black text-indigo-600 text-xl leading-none">{r.ppmNetas}</span>
+                                                                    <span className="text-[8px] font-black uppercase text-indigo-300 tracking-tighter">PPM</span>
+                                                                </div>
+                                                            </td>
+                                                            <td className="p-5 text-right">
+                                                                <button onClick={() => {
+                                                                    const filtered = allResults.filter(x => x.id !== r.id);
+                                                                    setAllResults(filtered);
+                                                                    localStorage.setItem('lectura_db_v17', JSON.stringify(filtered));
+                                                                }} className="bg-rose-50 text-rose-300 p-2 rounded-lg hover:bg-rose-500 hover:text-white transition-all">
+                                                                    <Icon name="trash-2" className="w-4 h-4" />
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    ))
+                                                )}
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
                             </div>
                         )}
 
+                        {/* VISTA SELECCIÓN DE NIVEL */}
                         {view === 'selection' && (
-                            <div className="grid md:grid-cols-2 gap-6 animate-in">
+                            <div className="grid md:grid-cols-2 gap-8 animate-in mt-10">
                                 {["1º Primaria", "2º Primaria"].map(curso => (
-                                    <div key={curso} className="bg-white rounded-3xl shadow-md p-8 text-center border-2 border-transparent hover:border-indigo-500 transition-all">
-                                        <div className={`w-12 h-12 rounded-xl mb-4 flex items-center justify-center text-white font-black mx-auto ${curso === "1º Primaria" ? 'bg-amber-400' : 'bg-emerald-400'}`}>{curso[0]}</div>
-                                        <h3 className="font-black mb-6">{curso}</h3>
-                                        <button onClick={() => startRandomAssessment(curso)} className="w-full bg-slate-900 text-white font-black py-3 rounded-xl flex items-center justify-center gap-2 text-xs"><Icon name="refresh-cw" className="w-4 h-4" /> NUEVA LECTURA</button>
+                                    <div key={curso} className="bg-white rounded-[3rem] shadow-xl p-10 text-center border-4 border-transparent hover:border-indigo-500 hover:shadow-2xl hover:shadow-indigo-50 transition-all cursor-pointer group" onClick={() => startRandomAssessment(curso)}>
+                                        <div className={`w-20 h-20 rounded-3xl mb-6 flex items-center justify-center text-white font-black mx-auto shadow-lg text-3xl transform group-hover:scale-110 transition-transform ${curso === "1º Primaria" ? 'bg-amber-400 shadow-amber-100' : 'bg-emerald-400 shadow-emerald-100'}`}>
+                                            {curso[0]}
+                                        </div>
+                                        <h3 className="text-2xl font-black mb-2 tracking-tight text-slate-800 uppercase">{curso}</h3>
+                                        <p className="text-xs font-bold text-slate-400 mb-8 uppercase tracking-widest">Nivel de dificultad</p>
+                                        <button className="w-full bg-slate-900 group-hover:bg-indigo-600 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-3 text-sm transition-colors">
+                                            <Icon name="play-circle" className="w-5 h-5" /> COMENZAR TEST
+                                        </button>
                                     </div>
                                 ))}
                             </div>
                         )}
 
+                        {/* VISTA EVALUACIÓN (TEST) */}
                         {view === 'assessment' && (
-                            <div className="bg-white rounded-3xl shadow-2xl border overflow-hidden animate-in">
-                                <div className="bg-slate-900 text-white p-6 flex flex-col md:flex-row items-center justify-between gap-4">
-                                    <div className="flex items-center gap-4">
-                                        <div className={`w-12 h-12 rounded-lg flex items-center justify-center font-mono border-2 ${isActive ? 'border-green-400 text-green-400' : 'border-slate-700 text-slate-600'}`}>{timer}s</div>
-                                        <h2 className="font-black text-sm uppercase opacity-70">{selectedText.titulo}</h2>
+                            <div className="bg-white rounded-[3rem] shadow-2xl border border-slate-100 overflow-hidden animate-in">
+                                <div className="bg-slate-900 text-white p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                                    <div className="flex items-center gap-6">
+                                        <div className={`w-20 h-20 rounded-2xl flex flex-col items-center justify-center font-black transition-all border-4 ${isActive ? 'border-indigo-400 bg-indigo-950/50 text-indigo-300' : 'border-slate-800 text-slate-700'}`}>
+                                            <span className="text-3xl leading-none">{timer}</span>
+                                            <span className="text-[10px] uppercase">seg</span>
+                                        </div>
+                                        <div>
+                                            <h2 className="font-black text-xl tracking-tight leading-none mb-1 uppercase">{selectedText.titulo}</h2>
+                                            <p className="text-[10px] font-black text-indigo-400 tracking-widest uppercase">{selectedText.curso}</p>
+                                        </div>
                                     </div>
-                                    <button onClick={toggleTimer} className={`px-8 py-3 rounded-xl font-black transition-all ${isActive ? 'bg-red-500' : 'bg-green-500'}`}>{isActive ? 'STOP' : '¡YA!'}</button>
+                                    <button 
+                                        onClick={toggleTimer} 
+                                        className={`px-12 py-5 rounded-3xl font-black shadow-2xl transform active:scale-90 transition-all text-lg ${isActive ? 'bg-rose-500 shadow-rose-900/40' : 'bg-indigo-500 shadow-indigo-900/40'}`}
+                                    >
+                                        {isActive ? 'FINALIZAR' : '¡EMPEZAR!'}
+                                    </button>
                                 </div>
-                                <div className="p-8 md:p-12 max-h-[50vh] overflow-y-auto">
-                                    <div className={`flex flex-wrap gap-x-2 gap-y-3 leading-relaxed text-slate-700 ${selectedText.curso === "1º Primaria" ? "text-xl md:text-2xl font-escolar" : "text-lg md:text-xl font-semibold"}`}>
+                                <div className="p-10 md:p-16 max-h-[55vh] overflow-y-auto no-scrollbar">
+                                    <div className={`flex flex-wrap gap-x-3 gap-y-4 leading-relaxed text-slate-800 select-none ${selectedText.curso === "1º Primaria" ? "text-2xl md:text-3xl font-escolar" : "text-xl md:text-2xl font-semibold"}`}>
                                         {selectedText.contenido.split(' ').map((word, idx) => (
-                                            <span key={idx} onClick={() => toggleError(idx)} className={`cursor-pointer px-1 rounded border-b-2 transition-colors ${errors.has(idx) ? 'border-red-500 bg-red-50 text-red-700' : 'border-transparent hover:bg-indigo-50'}`}>{word}</span>
+                                            <span 
+                                                key={idx} 
+                                                onClick={() => toggleError(idx)} 
+                                                className={`cursor-pointer px-1.5 rounded-lg border-b-4 transition-all duration-200 ${errors.has(idx) ? 'border-rose-500 bg-rose-50 text-rose-700' : 'border-transparent hover:bg-indigo-50'}`}
+                                            >
+                                                {word}
+                                            </span>
                                         ))}
                                     </div>
+                                    {!isActive && timer === 0 && (
+                                        <div className="mt-10 p-6 bg-amber-50 rounded-2xl border-2 border-amber-100 flex items-center gap-4 text-amber-700">
+                                            <Icon name="info" className="shrink-0" />
+                                            <p className="text-sm font-bold">Pulsa el botón <b>¡EMPEZAR!</b> para que el cronómetro se active y puedas leer. Si te equivocas en una palabra, ¡haz clic sobre ella!</p>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         )}
 
+                        {/* VISTA RESULTADOS */}
                         {view === 'results' && results && (
-                            <div className="max-w-xl mx-auto bg-white rounded-[2.5rem] shadow-2xl p-10 text-center animate-in">
-                                <div className="text-emerald-500 mb-4 flex justify-center"><Icon name="check-circle" className="w-12 h-12" /></div>
-                                <h2 className="text-2xl font-black mb-8 tracking-tighter">¡Prueba superada, {studentName}!</h2>
-                                <div className="grid grid-cols-2 gap-4 mb-8">
-                                    <div className="bg-indigo-600 p-6 rounded-2xl text-white">
-                                        <span className="block text-[10px] font-black opacity-70 uppercase mb-1">PPM Netas</span>
-                                        <span className="text-4xl font-black">{results.ppmNetas}</span>
+                            <div className="max-w-xl mx-auto bg-white rounded-[3.5rem] shadow-2xl p-12 text-center animate-in border border-slate-100 relative overflow-hidden">
+                                <div className="absolute top-0 left-0 w-full h-2 bg-indigo-500"></div>
+                                <div className="text-indigo-600 mb-6 flex justify-center"><Icon name="trophy" className="w-16 h-16" /></div>
+                                <h2 className="text-3xl font-black mb-2 tracking-tighter text-indigo-900 uppercase">¡FANTÁSTICO, {studentName.split(' ')[0]}!</h2>
+                                <p className="text-xs font-black text-slate-400 mb-10 tracking-widest uppercase">Resultados de tu lectura</p>
+                                
+                                <div className="grid grid-cols-2 gap-5 mb-10">
+                                    <div className="bg-indigo-600 p-8 rounded-[2rem] text-white shadow-xl shadow-indigo-100 transform rotate-[-1deg]">
+                                        <span className="block text-[10px] font-black opacity-60 uppercase mb-2 tracking-widest">PPM Netas</span>
+                                        <span className="text-5xl font-black">{results.ppmNetas}</span>
                                     </div>
-                                    <div className="bg-slate-50 p-6 rounded-2xl border">
-                                        <span className="block text-[10px] font-black opacity-40 uppercase mb-1">Precisión</span>
-                                        <span className="text-3xl font-black text-emerald-600">{results.precision}%</span>
+                                    <div className="bg-slate-50 p-8 rounded-[2rem] border-2 border-slate-100 transform rotate-[1deg]">
+                                        <span className="block text-[10px] font-black text-slate-400 uppercase mb-2 tracking-widest">Precisión</span>
+                                        <span className="text-4xl font-black text-indigo-600">{results.precision}%</span>
                                     </div>
                                 </div>
                                 
-                                <div className="mb-8 p-6 border-2 border-dashed border-slate-200 rounded-3xl bg-slate-50/50">
-                                    <p className="text-[10px] font-black text-slate-400 mb-4 uppercase tracking-widest">Enviar a mi profesor</p>
+                                <div className="mb-10 p-8 border-4 border-dashed border-indigo-50 rounded-[2.5rem] bg-indigo-50/20">
+                                    <p className="text-[10px] font-black text-indigo-400 mb-4 uppercase tracking-[0.2em]">Paso final: Entrega al Maestro</p>
                                     <button 
-                                        onClick={shareToClassroom}
-                                        disabled={sharing}
-                                        className="w-full flex items-center justify-center gap-3 bg-white border-2 border-slate-200 hover:border-green-500 hover:text-green-600 text-slate-600 font-black py-4 rounded-2xl shadow-sm transition-all group"
+                                        onClick={copyToClipboard}
+                                        className={`w-full flex items-center justify-center gap-4 font-black py-5 rounded-3xl shadow-xl transition-all active:scale-95 ${copied ? 'bg-emerald-500 text-white shadow-emerald-100' : 'bg-white border-2 border-indigo-100 hover:border-indigo-500 text-indigo-600 shadow-indigo-50'}`}
                                     >
-                                        {sharing ? <Icon name="refresh-cw" className="animate-spin" /> : <><Icon name="share-2" /> ENVIAR A GOOGLE CLASSROOM</>}
+                                        {copied ? <><Icon name="check" className="w-6 h-6" /> ¡COPIADO CON ÉXITO!</> : <><Icon name="copy" className="w-6 h-6" /> COPIAR EVALUACIÓN</>}
                                     </button>
+                                    <p className={`mt-3 text-xs font-bold transition-all ${copied ? 'text-emerald-600 scale-105' : 'text-slate-400'}`}>
+                                        {copied ? '¡Ahora ve a Classroom y pégalo!' : 'Pulsa el botón para copiar tus puntos.'}
+                                    </p>
                                 </div>
 
-                                <div className="space-y-3">
-                                    <button onClick={() => setView('selection')} className="w-full bg-slate-900 text-white font-black py-4 rounded-xl">OTRA LECTURA</button>
-                                    <button onClick={() => { setView('login'); setStudentName(''); }} className="w-full text-slate-400 font-bold text-xs">CERRAR SESIÓN</button>
+                                <div className="flex flex-col gap-3">
+                                    <button onClick={() => setView('selection')} className="w-full bg-slate-900 hover:bg-indigo-900 text-white font-black py-5 rounded-2xl transition-colors tracking-tight">QUIERO LEER OTRA HISTORIA</button>
+                                    <button onClick={() => { setView('login'); setStudentName(''); }} className="w-full text-slate-400 font-black text-[10px] uppercase tracking-widest py-2">Cerrar sesión de {studentName}</button>
                                 </div>
                             </div>
                         )}
                     </main>
+
+                    <footer className="max-w-4xl mx-auto mt-12 mb-8 text-center">
+                        <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest">Herramienta Educativa Digital • Diseñada para Primaria</p>
+                    </footer>
                 </div>
             );
         }
